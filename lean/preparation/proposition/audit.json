@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equality at twice the lower index is allowed, and the strict positivity guard excludes a zero lower index.",
+      "clause": "index-domain",
+      "conclusion": "The positivity and twice-the-lower-index comparisons determine the whole index domain of the finiteness conjecture.",
+      "definitions": "The first coordinate is the upper index of the binomial coefficient and the second coordinate is its lower index.",
+      "dependencies": "The clause uses natural number order and multiplication together with the projections of an ordered pair.",
+      "hypotheses": "The lower index is explicitly positive and the upper index is at least twice as large, which also forces the upper index to be positive.",
+      "nonvacuity": "The paper’s example has upper index forty-seven and lower index eleven and satisfies both comparisons.",
+      "quantifiers": "The ordered pair ranges over natural upper and lower indices, with its membership conditions imposing the two stated bounds.",
+      "scope_and_credit": "The index convention comes from Erdős’s opening binomial coefficient discussion before Equation Twelve on printed page 357.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A repeated prime or a prime at the lower-index threshold cannot serve in a qualifying product. The empty product is one and cannot match a coefficient in the domain.",
+      "clause": "prime-factorization",
+      "conclusion": "Cardinality plus deficiency equals the lower index, so the number of factors is exactly the lower index minus the deficiency.",
+      "definitions": "A finite set enforces distinct factors. Its cardinality counts them, and the product over the identity function multiplies each member once.",
+      "dependencies": "The clause uses Mathlib’s finite sets, natural primality, finite product and natural binomial coefficient.",
+      "hypotheses": "Each member is prime and strictly exceeds the lower index. The product is equal to the whole binomial coefficient.",
+      "nonvacuity": "The printed page 358 example has seven factors. They are thirteen, nineteen, twenty-three, thirty-seven, forty-one, forty-three and forty-seven.",
+      "quantifiers": "For each qualifying pair there must exist a natural deficiency and a finite set of factors, and every member meets the primality and size requirements.",
+      "scope_and_credit": "In the opening sentence of the paragraph on printed page 358, Erdős expressly credits John L. Selfridge jointly for this definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive guard excludes zero deficiency. A deficiency equal to the lower index forces an empty product, which cannot equal a coefficient in the specified domain.",
+      "clause": "positive-deficiency",
+      "conclusion": "The nonnegative cardinality ensures the upper bound on the deficiency, and the strict positive guard selects exactly the shortfalls counted by the conjecture.",
+      "definitions": "The deficiency measures how many fewer distinct prime factors there are than the lower index.",
+      "dependencies": "Natural number addition and finite set cardinality express the shortfall without using truncated subtraction.",
+      "hypotheses": "The natural deficiency is strictly positive and its sum with the number of factors equals the lower index.",
+      "nonvacuity": "In the original example seven factors fall short of the lower index eleven by four, which supplies a strictly positive witness.",
+      "quantifiers": "The deficiency witness is chosen for the pair and its factor set inside the predicate that selects qualifying pairs.",
+      "scope_and_credit": "The positive-deficiency restriction in Erdős’s aggregate conjecture uses the definition attributed to Erdős and Selfridge.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The claim covers every allowed positive lower index, including equality in the twice-the-lower-index bound.",
+      "clause": "joint-finiteness",
+      "conclusion": "The declared proposition asserts that all pairs of positive deficiency form a finite set, in the direction conjectured by Erdős.",
+      "definitions": "Set finiteness applies to eligible upper and lower index pairs. The finite factor set is part of each pair’s membership predicate.",
+      "dependencies": "The clause uses Mathlib set finiteness and the specified membership predicate on natural number pairs.",
+      "hypotheses": "Membership combines the index inequalities, the positive shortfall and the exact product of distinct primes greater than the lower index.",
+      "nonvacuity": "The original example supplies a member of the set. The paper observes finiteness when the lower index is fixed and leaves aggregate finiteness as a conjecture.",
+      "quantifiers": "There is one set over the full ordered-pair domain. Both indices vary in its comprehension, with the factorization witnesses chosen inside it.",
+      "scope_and_credit": "Paul Erdős presents the aggregate conjecture on printed page 358. The later question in the paragraph introduces a positive proportional threshold and has independent original wording.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e412d7196411cede330cc885b3ec50426368807661dede9b0b1d21c0b5bfaf0c",
+  "repository": "lean4human/L4H-20261211-232327-358C-ErdosFinitePositiveBinomialDeficiency",
+  "reviewer_operation": "site-review-f-AtrNXxfYtzsLV6BDC-H2iCvQUdK1PVHpySCWmpg18",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The printed page 357 context gives the index bound. Printed page 358 defines deficiency by an exact product of distinct primes greater than the lower index and conjectures finiteness of all pairs of positive deficiency. The Lean target preserves the domain, exact product, cardinality shortfall and strict positive guard under one finiteness assertion on ordered pairs. The fixed-lower-index observation precedes the conjecture. The example and the separately posed positive-proportion question follow it.",
+  "source_digest": "03bc8bf7eea28d747a112a7bdf045e124bdebc314d185423888845a3ce16419d",
+  "target_id": "proposition"
+}
