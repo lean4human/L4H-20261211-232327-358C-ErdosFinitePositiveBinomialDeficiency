@@ -24,6 +24,30 @@
           "value": "肯定答案将给出一个同时约束所有正亏损实例的上下标的界。原刊指出，下标固定时符合条件的上标只有有限多个。"
         }
       },
+      "review": {
+        "boundary_cases": "Equality in the index bound is allowed. The cardinality equation implies that the deficiency is at most the lower index. An empty factor set cannot qualify because its product is one and every binomial coefficient in the domain is at least two.",
+        "correspondence": {
+          "conclusion": "The set of all eligible ordered pairs of indices is finite.",
+          "correspondence": "The pair stores the upper index first. A finite set enforces distinct factors, the product equals the natural binomial coefficient, and its cardinality plus the deficiency equals the lower index.",
+          "definitions": "A natural binomial coefficient must equal the entire product of distinct primes strictly larger than its lower index. The deficiency is the shortfall of the number of factors from the lower index.",
+          "hypotheses": "Both indices are positive and the upper index is at least twice the lower index, as in the discussion before Equation Twelve on printed page 357. The deficiency in the membership predicate is strictly positive.",
+          "reviewer": "site-review-f-AtrNXxfYtzsLV6BDC-H2iCvQUdK1PVHpySCWmpg18",
+          "scope": "The target covers the aggregate finiteness conjecture on printed page 358. The same paragraph subsequently raises a separate question about infinitely many pairs with deficiency greater than a fixed positive fraction of the lower index.",
+          "source_statement": "Printed page 358 defines deficiency, observes finiteness for each fixed lower index, and then conjectures finiteness of all upper and lower index pairs of positive deficiency."
+        },
+        "dependencies": "The target imports Mathlib and uses its natural binomial coefficient, primality, finite sets, finite products and set finiteness.",
+        "domains": "The two indices, the deficiency and the factors are natural numbers. The lower index is explicitly positive, and the upper index is positive by the domain inequality.",
+        "evidence": {
+          "audit_sha256": "306c2afef8de57d82966c24d113388301ac3ddeb4f488667caeb2155298f9957",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e412d7196411cede330cc885b3ec50426368807661dede9b0b1d21c0b5bfaf0c"
+        },
+        "nonvacuity": "The cited paper gives upper index forty-seven and lower index eleven. The coefficient is a product of seven distinct primes greater than eleven and has deficiency four.",
+        "preparer": "site-publication-9d498b149e83f1e81e33fcd230573119640de3b5",
+        "reviewer": "site-review-f-AtrNXxfYtzsLV6BDC-H2iCvQUdK1PVHpySCWmpg18",
+        "source_sha256": "03bc8bf7eea28d747a112a7bdf045e124bdebc314d185423888845a3ce16419d",
+        "target_digest": "b8420a10e61be8615033d091faf28ea3586f2c9c579accad4d0b295d3dbfb2ac"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "9d498b149e83f1e81e33fcd230573119640de3b5",
         "sha256": "03bc8bf7eea28d747a112a7bdf045e124bdebc314d185423888845a3ce16419d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b8420a10e61be8615033d091faf28ea3586f2c9c579accad4d0b295d3dbfb2ac"
     }
   }
