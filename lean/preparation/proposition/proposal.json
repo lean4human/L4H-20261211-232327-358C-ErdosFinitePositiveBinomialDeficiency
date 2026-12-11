@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The integers $n$ and $k$ are positive and satisfy $n\\ge 2k$.",
+      "id": "index-domain",
+      "lean_fragment": "0 < pair.2 ∧ 2 * pair.2 ≤ pair.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Erdős and Selfridge define the deficiency of $\\binom{n}{k}$ to be $r$ if $\\binom{n}{k}=\\prod_{p\\in S}p$ for a set $S$ of exactly $k-r$ distinct primes, each strictly greater than $k$.",
+      "id": "prime-factorization",
+      "lean_fragment": "∃ (r : ℕ) (primes : Finset ℕ),\n        0 < r ∧\n        primes.card + r = pair.2 ∧\n        (∀ p ∈ primes, Nat.Prime p ∧ pair.2 < p) ∧\n        Finset.prod primes id = Nat.choose pair.1 pair.2}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The product representation has $0\\le r\\le k$, and positive deficiency means $r>0$.",
+      "id": "positive-deficiency",
+      "lean_fragment": "0 < r ∧\n        primes.card + r = pair.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are there only finitely many pairs $(n,k)$ for which this deficiency is positive?",
+      "id": "joint-finiteness",
+      "lean_fragment": "Set.Finite {pair : ℕ × ℕ |\n    0 < pair.2 ∧ 2 * pair.2 ≤ pair.1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9d498b149e83f1e81e33fcd230573119640de3b5",
+  "reading": {
+    "en": {
+      "contribution": "The formalization uses a finite set of distinct prime factors, counts their shortfall from the lower index, and asserts finiteness of the ordered pairs with positive shortfall.",
+      "credit": "Paul Erdős presents the finiteness conjecture on printed page 358. He attributes the definition of deficiency jointly to John L. Selfridge and himself.",
+      "motivation": "Erdős observes that each fixed lower index admits only finitely many upper indices with positive deficiency. He asks whether there are only finitely many qualifying pairs overall.",
+      "statement": "Erdős and Selfridge define the deficiency of $\\binom{n}{k}$ to be $r$ if $\\binom{n}{k}=\\prod_{p\\in S}p$ for a set $S$ of exactly $k-r$ distinct primes, each strictly greater than $k$. Are there only finitely many pairs $(n,k)$ for which this deficiency is positive?",
+      "title": "Erdős’s finiteness conjecture for binomial coefficients of positive deficiency"
+    },
+    "zh": {
+      "contribution": "形式化用有限集合表示互不相同的素因子，以它们的个数比下标少多少定义亏损，并断言正亏损的有序数对构成有限集。",
+      "credit": "保罗·埃尔德什在原刊第 358 页提出总有限性猜想。他将亏损的定义归功于约翰·塞尔弗里奇与自己。",
+      "motivation": "埃尔德什指出，任意固定下标对应的正亏损上标只有有限多个。他进一步提出猜想，问所有正亏损的上下标数对是否也只有有限多个。",
+      "statement": "Erdős 与 Selfridge 将 $\\binom{n}{k}$ 的亏损定义为 $r$，如果 $\\binom{n}{k}=\\prod_{p\\in S}p$，其中 $S$ 恰由 $k-r$ 个互不相同且严格大于 $k$ 的素数组成。亏损为正的数对 $(n,k)$ 是否只有有限多个？",
+      "title": "Erdős 关于正亏损二项式系数对的有限性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-232327-358C-ErdosFinitePositiveBinomialDeficiency",
+  "review_scope": {
+    "boundary_cases": "Equality in the index bound is allowed. The cardinality equation implies that the deficiency is at most the lower index. An empty factor set cannot qualify because its product is one and every binomial coefficient in the domain is at least two.",
+    "correspondence": {
+      "conclusion": "The set of all eligible ordered pairs of indices is finite.",
+      "correspondence": "The pair stores the upper index first. A finite set enforces distinct factors, the product equals the natural binomial coefficient, and its cardinality plus the deficiency equals the lower index.",
+      "definitions": "A natural binomial coefficient must equal the entire product of distinct primes strictly larger than its lower index. The deficiency is the shortfall of the number of factors from the lower index.",
+      "hypotheses": "Both indices are positive and the upper index is at least twice the lower index, as in the discussion before Equation Twelve on printed page 357. The deficiency in the membership predicate is strictly positive.",
+      "reviewer": "site-review-f-AtrNXxfYtzsLV6BDC-H2iCvQUdK1PVHpySCWmpg18",
+      "scope": "The target covers the aggregate finiteness conjecture on printed page 358. The same paragraph subsequently raises a separate question about infinitely many pairs with deficiency greater than a fixed positive fraction of the lower index.",
+      "source_statement": "Printed page 358 defines deficiency, observes finiteness for each fixed lower index, and then conjectures finiteness of all upper and lower index pairs of positive deficiency."
+    },
+    "dependencies": "The target imports Mathlib and uses its natural binomial coefficient, primality, finite sets, finite products and set finiteness.",
+    "domains": "The two indices, the deficiency and the factors are natural numbers. The lower index is explicitly positive, and the upper index is positive by the domain inequality.",
+    "nonvacuity": "The cited paper gives upper index forty-seven and lower index eleven. The coefficient is a product of seven distinct primes greater than eleven and has deficiency four.",
+    "preparer": "site-publication-9d498b149e83f1e81e33fcd230573119640de3b5",
+    "reviewer": "site-review-f-AtrNXxfYtzsLV6BDC-H2iCvQUdK1PVHpySCWmpg18",
+    "source_sha256": "03bc8bf7eea28d747a112a7bdf045e124bdebc314d185423888845a3ce16419d",
+    "target_digest": "b8420a10e61be8615033d091faf28ea3586f2c9c579accad4d0b295d3dbfb2ac"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed page 358 (PDF page 6), from the opening definition in the paragraph beginning “Selfridge and I defined the deficiency” through the sentence asserting finiteness of pairs.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the finiteness conjecture in the cited paragraph. He credits John L. Selfridge jointly for the definition of deficiency and reports the finiteness observation for each fixed lower index.",
+    "revision": "9d498b149e83f1e81e33fcd230573119640de3b5",
+    "sha256": "03bc8bf7eea28d747a112a7bdf045e124bdebc314d185423888845a3ce16419d"
+  },
+  "source_digest": "03bc8bf7eea28d747a112a7bdf045e124bdebc314d185423888845a3ce16419d",
+  "sources": {
+    "README.md": {
+      "sha256": "03bc8bf7eea28d747a112a7bdf045e124bdebc314d185423888845a3ce16419d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  Set.Finite {pair : ℕ × ℕ |\n    0 < pair.2 ∧ 2 * pair.2 ≤ pair.1 ∧\n      ∃ (r : ℕ) (primes : Finset ℕ),\n        0 < r ∧\n        primes.card + r = pair.2 ∧\n        (∀ p ∈ primes, Nat.Prime p ∧ pair.2 < p) ∧\n        Finset.prod primes id = Nat.choose pair.1 pair.2}\n",
+    "state": "preparing",
+    "target_digest": "b8420a10e61be8615033d091faf28ea3586f2c9c579accad4d0b295d3dbfb2ac"
+  },
+  "target_id": "proposition"
+}
